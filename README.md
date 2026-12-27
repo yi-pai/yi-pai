@@ -1,29 +1,40 @@
 # Yi Pai
 
-**Founder & Lead Security Researcher — Balance_Star**
+**Founder — Balance_Star**
 
-*Independent DeFi Protocol Security Auditing, Adversarial Research & Formal Verification*
+*DeFi Protocol Engineering & Adversarial Security Auditing*
 
 `Taichung, Taiwan (UTC+8) · Remote-First (APAC & Global)`
+
+**Official website:** [https://yi-pai.github.io](https://yi-pai.github.io)
+
+[GitHub](https://github.com/yi-pai) · [X (@yi_pai2929)](https://x.com/yi_pai2929) · [LinkedIn](https://www.linkedin.com/in/yi-pai) · [uchihaitach0202@gmail.com](mailto:uchihaitach0202@gmail.com)
 
 ---
 
 ## About Balance_Star
 
-Balance_Star is an independent security auditing firm focused on DeFi protocols. Most production failures sit at the intersection of EVM internals, state transitions, and economic incentives—not in checklist items. We audit adversarially: map trust boundaries, model MEV and economic attack surfaces, and prove or disprove exploitability with executable evidence rather than narrative review.
+Balance_Star designs, implements, and adversarially reviews DeFi protocol systems. The firm operates on two core pillars: protocol engineering that ships production contracts, and security research that proves or disproves exploitability with executable evidence.
 
-### Audit scope
+Value at risk in DeFi concentrates at the intersection of EVM internals, state transitions, and economic incentives. Engineering and auditing share one technical bar: specify the invariants, then write and review code that survives hostile execution.
 
-| Domain | Attack surfaces & verification focus |
+### Two core pillars
+
+| Pillar | Scope |
 | --- | --- |
-| **Concentrated Liquidity AMMs & Hooks** | Uniswap v4 hooks, custom accounting, dynamic fee curves, LVR/MEV and toxic flow |
-| **Vaults & Yield Systems** | ERC-4626 share inflation, donation and rounding edge cases, accounting and strategy solvency |
-| **Lending, Collateral & Oracles** | TWAP/spot manipulation, liquidation edge cases, bad-debt cascades, oracle staleness |
-| **EVM & Cancun Internals** | EIP-1153 transient storage (`TSTORE`/`TLOAD`) persistence, read-only reentrancy, Yul/assembly, storage-slot packing |
+| **DeFi Protocol Engineering & Development** | Architecture, design, and production implementation of concentrated liquidity AMMs, Uniswap v4 hooks, ERC-4626 vaults, lending/oracle systems, and gas-optimized Cancun/EVM smart contracts. |
+| **Adversarial DeFi Security Auditing** | Threat modeling, line-by-line and bytecode review, executable Foundry exploit PoCs, stateful invariant fuzzing, and Halmos symbolic verification. |
 
----
+### Protocol engineering
 
-## Audit methodology
+| Domain | Engineering focus |
+| --- | --- |
+| **Concentrated Liquidity AMMs & Hooks** | Uniswap v4 hook permissions, custom accounting, dynamic fee curves, packed pool state, LVR/MEV-aware fee overlays |
+| **Vaults & Yield Systems** | ERC-4626 share accounting, virtual offsets, rounding discipline, strategy solvency |
+| **Lending, Collateral & Oracles** | TWAP construction, liquidation paths, collateral accounting, oracle freshness bounds |
+| **EVM & Cancun Internals** | EIP-1153 transient storage (`TSTORE`/`TLOAD`), storage-slot packing, Yul/assembly, gas-optimized hot paths |
+
+### Audit methodology
 
 | Stage | What we do |
 | --- | --- |
@@ -34,13 +45,21 @@ Balance_Star is an independent security auditing firm focused on DeFi protocols.
 
 ---
 
-## Public security research & engineering
+## Public engineering & security research
+
+### [`dynamic-lvr-fee-hook`](https://github.com/yi-pai/dynamic-lvr-fee-hook)
+
+Protocol engineering artifact: Uniswap v4 dynamic LP-fee hook.
+
+Solidity `0.8.26` (Cancun EVM), Uniswap v4 (`v4.0.0`). Single-slot `uint256` packed pool state with measured hook overhead of **`+25,969` gas** (new-block first swap) and **`+26,298` gas** (same-block consecutive swap) vs. baseline pools.
+
+Verification: **18** unit/fuzz tests (**512** runs each), **8,192** stateful invariant calls (**0** reverts), Halmos symbolic verification (`check_ewmaBounded` proved across **8** paths). Specification and threat model: [`docs/SPEC.md`](https://github.com/yi-pai/dynamic-lvr-fee-hook/blob/main/docs/SPEC.md), [`docs/THREAT_MODEL.md`](https://github.com/yi-pai/dynamic-lvr-fee-hook/blob/main/docs/THREAT_MODEL.md).
 
 ### [`defi-security-pocs`](https://github.com/yi-pai/defi-security-pocs)
 
-Solidity `0.8.28` (Cancun EVM), Foundry — **6 test suites / 13 passing tests**, **256-run** fuzz campaigns.
+Adversarial security research: four Foundry modules.
 
-Four executable PoC and mitigation modules:
+Solidity `0.8.28` (Cancun EVM), Foundry — **6 test suites / 13 passing tests**, **256-run** fuzz campaigns.
 
 | Module | Focus |
 | --- | --- |
@@ -49,35 +68,31 @@ Four executable PoC and mitigation modules:
 | `03-amm-readonly-reentrancy-guard` | AMM callback read-only reentrancy and locked-state defense |
 | `04-twap-oracle-manipulation-defense` | Single-block spot manipulation and TWAP/deviation-bounded defense |
 
-### [`dynamic-lvr-fee-hook`](https://github.com/yi-pai/dynamic-lvr-fee-hook)
-
-Solidity `0.8.26` (Cancun EVM), Uniswap v4 (`v4.0.0`). Single-slot `uint256` packed pool state with measured hook overhead of **`+25,969` gas** (new-block first swap) and **`+26,298` gas** (same-block consecutive swap) vs. baseline pools.
-
-Verification: **18** unit/fuzz tests (**512** runs each), **8,192** stateful invariant calls (**0** reverts), Halmos symbolic verification (`check_ewmaBounded` proved across **8** paths). Specification and threat model: [`docs/SPEC.md`](https://github.com/yi-pai/dynamic-lvr-fee-hook/blob/main/docs/SPEC.md), [`docs/THREAT_MODEL.md`](https://github.com/yi-pai/dynamic-lvr-fee-hook/blob/main/docs/THREAT_MODEL.md).
-
 ---
 
 ## Hiring — build Balance_Star with us
 
-Balance_Star is research-first, remote across APAC and globally, with direct technical ownership and minimal process overhead. We are looking for senior engineers who ship adversarial evidence, not slide decks.
+Balance_Star is hiring across both pillars. The firm is remote-first across APAC and globally. Applications receive **direct technical review by the founder**.
 
 **Open roles**
 
-- **Senior Smart Contract Security Researcher / Auditor** — Deep Solidity and EVM internals, executable Foundry PoCs, DeFi protocol and economic attack vectors
-- **Protocol & Formal Verification Engineer** — Foundry stateful fuzzing and invariant suites, Halmos/symbolic execution, Yul/assembly optimization
+- **Senior DeFi Protocol Engineers** — Architecture, design, and production implementation of concentrated liquidity AMMs, Uniswap v4 hooks, ERC-4626 vaults, lending/oracle systems, and gas-optimized Cancun/EVM smart contracts
+- **Senior Smart Contract Security Researchers / Auditors** — Threat modeling, line-by-line and bytecode review, executable Foundry exploit PoCs, stateful invariant fuzzing, and Halmos symbolic verification
 
-**Apply directly to the founder.** Send your GitHub, public PoCs, or audit write-ups to `uchihaitach0202@gmail.com` or X DM `@yi_pai2929` — no HR screening hoops.
+Send your GitHub, public protocol work, PoCs, or audit write-ups to `uchihaitach0202@gmail.com` or X DM `@yi_pai2929`.
 
 ---
 
-## Connect & audit inquiries
+## Connect & inquiries
 
 **Stack:** `Solidity (0.8.26–0.8.28, Cancun) · Foundry · Halmos · Yul / EVM Assembly · Uniswap v4 · EIP-1153`
 
 | | |
 | --- | --- |
-| **Email** | [uchihaitach0202@gmail.com](mailto:uchihaitach0202@gmail.com) |
+| **Website** | [https://yi-pai.github.io](https://yi-pai.github.io) |
+| **GitHub** | [github.com/yi-pai](https://github.com/yi-pai) |
 | **X** | [@yi_pai2929](https://x.com/yi_pai2929) |
 | **LinkedIn** | [in/yi-pai](https://www.linkedin.com/in/yi-pai) |
+| **Email** | [uchihaitach0202@gmail.com](mailto:uchihaitach0202@gmail.com) |
 
-DeFi protocol audit inquiries and direct engineering introductions are welcome.
+Protocol engineering engagements, audit inquiries, and direct technical introductions are welcome.
