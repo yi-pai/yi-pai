@@ -47,6 +47,12 @@ Value at risk in DeFi concentrates at the intersection of EVM internals, state t
 
 ## Public engineering & security research
 
+### [`defi-invariants`](https://github.com/yi-pai/defi-invariants)
+
+Public reference library of **38** defensive invariants.
+
+Each invariant states the property, why it matters, and a Foundry-style check sketch. Coverage: exchanges (**9**), vaults (**10**), lending (**10**), oracles (**9**). MIT licensed. Files: [`exchanges.md`](https://github.com/yi-pai/defi-invariants/blob/main/exchanges.md), [`vaults.md`](https://github.com/yi-pai/defi-invariants/blob/main/vaults.md), [`lending.md`](https://github.com/yi-pai/defi-invariants/blob/main/lending.md), [`oracles.md`](https://github.com/yi-pai/defi-invariants/blob/main/oracles.md).
+
 ### [`dynamic-lvr-fee-hook`](https://github.com/yi-pai/dynamic-lvr-fee-hook)
 
 Protocol engineering artifact: Uniswap v4 dynamic LP-fee hook.
